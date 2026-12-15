@@ -1,0 +1,296 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 36px 20px;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+  background: #f1faee;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Header */
+.page-header {
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin-bottom: 10px;
+  font-size: 36px;
+  color: #457b9d;
+  text-align: center;
+}
+
+.page-header p {
+  color: #1d3557;
+  line-height: 1.6;
+}
+
+/* Main container */
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Products grid */
+.products-container {
+  width: 100%;
+}
+
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+/* Product card */
+.product-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 5%);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.product-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgb(15 23 42 / 10%);
+}
+
+/* ID */
+.product-id {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d3557;
+  background: #dbeafe;
+  border-radius: 6px;
+}
+
+/* Title */
+.product-title {
+  margin-bottom: 14px;
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: #1d3557;
+}
+
+/* Body */
+.product-body {
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Detail button */
+.btn-detail {
+  margin-top: auto;
+  padding: 11px 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  background: #e63946;
+  border: none;
+  border-radius: 8px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.btn-detail:hover {
+  background: #f44b59;
+}
+
+.btn-detail:active {
+  transform: scale(0.97);
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 20px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #fff;
+  border-top-color: #1d3557;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  color: #64748b;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Error */
+.error-message {
+  padding: 20px;
+  color: #b91c1c;
+  text-align: center;
+  background: #fee2e2;
+  border-radius: 10px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 65%);
+  animation: fade-in 0.2s ease;
+}
+
+/* Modal content */
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+  animation: modal-in 0.25s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  padding-right: 24px;
+  font-size: 24px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.modal-body {
+  margin-bottom: 24px;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+/* Close button */
+.btn-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  font-size: 28px;
+  line-height: 1;
+  color: #64748b;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+}
+
+.btn-close:hover {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+  .products-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-item {
+    padding: 20px;
+  }
+
+  .modal-content {
+    padding: 24px 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 21px;
+  }
+}
